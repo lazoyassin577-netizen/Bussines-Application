@@ -140,6 +140,7 @@
             // 
             txtSearch.Location = new Point(497, 76);
             txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "By ID";
             txtSearch.Size = new Size(223, 23);
             txtSearch.TabIndex = 1;
             // 
@@ -261,7 +262,6 @@
             Controls.Add(txtDescription);
             Controls.Add(txtSearch);
             Controls.Add(txtName);
-            Controls.Add(txtID);
             Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(label5);
@@ -269,6 +269,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            Controls.Add(txtID);
             FormBorderStyle = FormBorderStyle.None;
             Name = "Products";
             StartPosition = FormStartPosition.CenterParent;

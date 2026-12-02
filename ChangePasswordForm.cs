@@ -6,7 +6,6 @@ namespace MyProject
 {
     public partial class ChangePasswordForm : Form
     {
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
 
         public ChangePasswordForm()
         {
@@ -26,7 +25,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "UPDATE Users SET Password = @Pass WHERE UserName = @User";

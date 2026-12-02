@@ -107,9 +107,9 @@
             // 
             // mainPanel
             // 
-            mainPanel.Location = new Point(128, 117);
+            mainPanel.Location = new Point(128, 97);
             mainPanel.Name = "mainPanel";
-            mainPanel.Size = new Size(1750, 830);
+            mainPanel.Size = new Size(1750, 873);
             mainPanel.TabIndex = 2;
             mainPanel.Paint += mainPanel_Paint;
             // 

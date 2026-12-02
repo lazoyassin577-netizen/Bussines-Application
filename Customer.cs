@@ -3,14 +3,12 @@ using System;
 using System.Data;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.Text.RegularExpressions;
+
 
 namespace MyProject
 {
     public partial class Customer : Form
     {
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
-
         private bool IsValidEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -45,7 +43,7 @@ namespace MyProject
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "SELECT CustomerID, Type, Name, Contact, Email, Address FROM Customers ORDER BY CustomerID ASC";
@@ -93,7 +91,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"INSERT INTO Customers (Type, Name, Contact, Email, Address) 
@@ -147,7 +145,7 @@ namespace MyProject
             {
                 int customerId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"UPDATE Customers 
@@ -191,7 +189,7 @@ namespace MyProject
                 {
                     int customerId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    using (SqlConnection conn = DBConnection.GetConnection())
                     {
                         conn.Open();
                         string query = "DELETE FROM Customers WHERE CustomerID = @ID";
@@ -244,7 +242,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"SELECT CustomerID, Type, Name, Contact, Email, Address 

@@ -11,7 +11,6 @@ namespace MyProject
 {
     public partial class Products : Form
     {
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
         private string loggedUser = "";
 
         // تەنها یەک کۆنسترەکتەر بۆ کردنەوە بەبێ پارامیتەر یان بە ناوی یوزەر
@@ -25,7 +24,7 @@ namespace MyProject
 
             // بەستنەوەی ڕووداوەکان تەنها یەکجار
             dataGridView1.CellClick += dataGridView1_CellClick;
-            btnSearch.Click += btnSearch_Click;
+           
         }
 
         private void Products_Load(object? sender, EventArgs e)
@@ -46,7 +45,7 @@ namespace MyProject
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "SELECT CategoryID, Title FROM Categories";
@@ -76,7 +75,7 @@ namespace MyProject
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "SELECT ProductID, ProductName, Category, Description, Quantity, AddedDate, OrderBy FROM Products ORDER BY ProductID ASC";
@@ -126,7 +125,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"INSERT INTO Products (ProductName, Category, Description, Quantity, AddedDate, OrderBy) 
@@ -138,7 +137,7 @@ namespace MyProject
 
                         cmd.Parameters.AddWithValue("@Name", txtName.Text.Trim());
                         cmd.Parameters.AddWithValue("@Category", cmbCategory.Text);
-                        cmd.Parameters.AddWithValue("@Description", string.IsNullOrWhiteSpace(txtDescription.Text) ? (object)DBNull.Value : txtDescription.Text.Trim());
+                        cmd.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
                         cmd.Parameters.AddWithValue("@Qty", qty);
                         cmd.Parameters.AddWithValue("@Date", DateTime.Now);
                         cmd.Parameters.AddWithValue("@OrderBy", string.IsNullOrWhiteSpace(txtAddedBy.Text) ? loggedUser : txtAddedBy.Text.Trim());
@@ -170,7 +169,7 @@ namespace MyProject
             {
                 int productId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"UPDATE Products 
@@ -221,7 +220,7 @@ namespace MyProject
                 {
                     int productId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    using (SqlConnection conn = DBConnection.GetConnection())
                     {
                         conn.Open();
                         string query = "DELETE FROM Products WHERE ProductID = @ID";
@@ -262,7 +261,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"SELECT ProductID, ProductName, Category, Description, Quantity, AddedDate, OrderBy 

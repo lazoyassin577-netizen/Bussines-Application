@@ -67,3 +67,4 @@ C:\Users\Pay Store\source\repos\MyProject\obj\Debug\net10.0-windows\MyProject.Lo
 C:\Users\Pay Store\source\repos\MyProject\obj\Debug\net10.0-windows\MyProject.PurchasesAndSales.resources
 C:\Users\Pay Store\source\repos\MyProject\obj\Debug\net10.0-windows\MyProject.Customer.resources
 C:\Users\Pay Store\source\repos\MyProject\obj\Debug\net10.0-windows\MyProject.Properties.Resources.resources
+C:\Users\Pay Store\source\repos\MyProject\obj\Debug\net10.0-windows\MyProject.sourcelink.json

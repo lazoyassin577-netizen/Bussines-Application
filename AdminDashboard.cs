@@ -39,8 +39,6 @@ namespace MyProject
             childForm.Dock = DockStyle.Fill; // بۆ ئەوەی فۆڕمی منداڵ لە ناو پەڕەی سەرەکی بگوازرێتەوە
 
             mainPanel.Controls.Add(childForm);
-            mainPanel.Tag = childForm;
-            childForm.BringToFront();
             childForm.Show();
         }
 

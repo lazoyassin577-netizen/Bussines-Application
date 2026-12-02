@@ -7,7 +7,6 @@ namespace MyProject
 {
     public partial class Category : Form
     {
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
 
         public Category()
         {
@@ -26,7 +25,7 @@ namespace MyProject
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "SELECT CategoryID, Title, Description FROM Categories ORDER BY CategoryID ASC";
@@ -64,7 +63,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "INSERT INTO Categories (Title, Description) VALUES (@title, @description)";
@@ -107,7 +106,7 @@ namespace MyProject
             {
                 int categoryId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = "UPDATE Categories SET Title = @title, Description = @desc WHERE CategoryID = @id";
@@ -149,7 +148,7 @@ namespace MyProject
                 {
                     int categoryId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    using (SqlConnection conn = DBConnection.GetConnection())
                     {
                         conn.Open();
                         string query = "DELETE FROM Categories WHERE CategoryID = @id";
@@ -175,6 +174,7 @@ namespace MyProject
                 }
             }
         }
+    
 
         private void dataGridView1_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
@@ -185,6 +185,7 @@ namespace MyProject
                 txtCategoryID.Text = row.Cells[0].Value?.ToString() ?? "";
                 txtTitle.Text = row.Cells[1].Value?.ToString() ?? "";
                 txtDescription.Text = row.Cells[2].Value?.ToString() ?? "";
+                
             }
         }
 
@@ -195,7 +196,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"SELECT CategoryID, Title, Description 

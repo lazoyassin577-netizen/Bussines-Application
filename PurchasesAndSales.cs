@@ -1,107 +1,12 @@
 ﻿using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace MyProject
 {
     public partial class PurchasesAndSales : Form
     {
-
-        private void ApplyModernDashboardTheme()
-        {
-            // ١. ڕەنگی گشتی فۆڕمەکە دەبێتە خۆڵەمێشییەکی زۆر کاڵ و سەردەمییانە
-            this.BackColor = Color.FromArgb(244, 246, 249);
-            this.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-
-            // ٢. نوێکردنەوەی هەموو پانێڵەکان وەک کارتی سپی و پاک
-            Color cardColor = Color.White;
-            Color borderLineColor = Color.FromArgb(226, 232, 240);
-            Color textColor = Color.FromArgb(30, 41, 59);
-
-            foreach (Control c in this.Controls)
-            {
-                if (c is Panel p)
-                {
-                    p.BackColor = cardColor;
-                    p.BorderStyle = BorderStyle.FixedSingle;
-
-                    // ڕێکخستنی کۆنتڕۆڵەکانی ناو هەر کارتێک
-                    foreach (Control inner in p.Controls)
-                    {
-                        if (inner is Label lbl)
-                        {
-                            lbl.ForeColor = textColor;
-                            lbl.Font = new Font("Segoe UI Semibold", 9.5F);
-                        }
-                        else if (inner is TextBox txt)
-                        {
-                            txt.BorderStyle = BorderStyle.FixedSingle;
-                            txt.Font = new Font("Segoe UI", 10F);
-                            txt.BackColor = Color.FromArgb(250, 252, 255);
-                        }
-                    }
-                }
-            }
-
-           
-
-            // ٤. دیزاینی مۆدێرن و سەرنجڕاکێشی DataGridView
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.GridColor = Color.FromArgb(241, 245, 249);
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.MultiSelect = false;
-
-            // ستایلی Header
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(37, 99, 235); // شینی فەرمی زۆر گەش
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
-            dataGridView1.ColumnHeadersHeight = 40;
-
-            // ستایلی دێڕەکان
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254); // شینێکی کاڵی هێمن لە کاتی سلێکت
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.FromArgb(30, 41, 59);
-            dataGridView1.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
-            dataGridView1.DefaultCellStyle.BackColor = Color.White;
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
-            dataGridView1.RowTemplate.Height = 34;
-
-            // ٥. ستایلی دوگمەکان (Flat, بەرزایی گونجاو و ڕەنگی پڕۆفیشناڵ)
-            StyleButton(btnSearchCustomer, Color.FromArgb(71, 85, 105));   // خۆڵەمێشی شینکی (Slate)
-            StyleButton(btnAddToCart, Color.FromArgb(37, 99, 235));        // شینی سەرنجڕاکێش
-            StyleButton(btnSaveTransaction, Color.FromArgb(22, 163, 74));  // سەوزی مۆدێرن
-        }
-
-        private void StyleButton(Button btn, Color bg)
-        {
-            if (btn == null) return;
-            btn.FlatStyle = FlatStyle.Flat;
-            btn.FlatAppearance.BorderSize = 0;
-            btn.BackColor = bg;
-            btn.ForeColor = Color.White;
-            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btn.Cursor = Cursors.Hand;
-        }
-
-        private void StyleModernButton(Button btn, Color backColor)
-        {
-            if (btn == null) return;
-            btn.FlatStyle = FlatStyle.Flat;
-            btn.FlatAppearance.BorderSize = 0;
-            btn.BackColor = backColor;
-            btn.ForeColor = Color.White;
-            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btn.Cursor = Cursors.Hand;
-        }
-
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
         private string loggedInUser = "";
         private DataTable cartTable = new DataTable();
 
@@ -111,19 +16,12 @@ namespace MyProject
             loggedInUser = username;
 
             SetupCartTable();
-
-            // بەستنەوەی ڕووداوەکان
-            btnSearchCustomer.Click += btnSearchCustomer_Click;
-            // btnAddToCart.Click += btnAddToCart_Click;
-            // btnSaveTransaction.Click += btnSaveTransaction_Click;
             txtDiscount.TextChanged += txtDiscount_TextChanged;
             txtPaidAmount.TextChanged += txtPaidAmount_TextChanged;
-            txtProductID.KeyDown += txtProductID_KeyDown;
         }
 
         private void SetupCartTable()
         {
-            // دروستکردنی ستوونەکانی DataGridView وەک دیزاینەکەی ناو وێنەکە
             cartTable.Columns.Add("ID", typeof(int));
             cartTable.Columns.Add("Name", typeof(string));
             cartTable.Columns.Add("Category", typeof(string));
@@ -144,20 +42,10 @@ namespace MyProject
             txtDiscount.Text = "0";
             txtGrandTotal.Text = "0.00";
             txtPaidAmount.Text = "0.00";
-            //txtReturnAmount.Text = "0.00";
+            txtReturnAmount.Text = "0.00";
         }
 
-        private bool IsValidEmail(string email)
-        {
-            if (string.IsNullOrWhiteSpace(email))
-                return false;
-
-            // پشکنینی ستانداردی فۆرماتی ئیمەیڵ (دەق + @ + دۆمەین + . + پاشگر)
-            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            return Regex.IsMatch(email.Trim(), pattern, RegexOptions.IgnoreCase);
-        }
-
-        // داواکاری: گەڕان بە مۆبایلی کڕیار و هێنانی زانیارییەکان بۆ خانەکانی دەق
+        // گەڕان بە مۆبایلی کڕیار
         private void btnSearchCustomer_Click(object? sender, EventArgs e)
         {
             string phone = txtSearchPhone.Text.Trim();
@@ -165,44 +53,33 @@ namespace MyProject
             if (string.IsNullOrWhiteSpace(phone))
             {
                 MessageBox.Show("تکایە ژمارەی مۆبایل بنووسە بۆ گەڕان!", "ئاگاداری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-         
-
-            if (!string.IsNullOrWhiteSpace(txtCustomerEmail.Text) && !IsValidEmail(txtCustomerEmail.Text))
-            {
-                MessageBox.Show("تکایە ئیمەیڵێکی دروست بنووسە بە فۆرماتی نموونەیی (example@gmail.com)!", "هەڵەی ئیمەیڵ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtCustomerEmail.Focus();
+                txtSearchPhone.Focus();
                 return;
             }
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
-                    conn.Open();
                     string query = "SELECT Name, Email, Address FROM Customers WHERE Contact = @Phone";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    adapter.SelectCommand.Parameters.AddWithValue("@Phone", phone);
 
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+
+                    if (dt.Rows.Count > 0)
                     {
-                        cmd.Parameters.AddWithValue("@Phone", phone);
-
-                        using (SqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                txtCustomerName.Text = reader["Name"]?.ToString() ?? "";
-                                txtCustomerEmail.Text = reader["Email"]?.ToString() ?? "";
-                                txtCustomerAddress.Text = reader["Address"]?.ToString() ?? "";
-                            }
-                            else
-                            {
-                                MessageBox.Show("هیچ کڕیارێک بەم ژمارە مۆبایلە نەدۆزرایەوە!", "ئاگاداری", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                txtCustomerName.Clear();
-                                txtCustomerEmail.Clear();
-                                txtCustomerAddress.Clear();
-                            }
-                        }
+                        txtCustomerName.Text = dt.Rows[0]["Name"].ToString();
+                        txtCustomerEmail.Text = dt.Rows[0]["Email"]?.ToString() ?? "";
+                        txtCustomerAddress.Text = dt.Rows[0]["Address"]?.ToString() ?? "";
+                    }
+                    else
+                    {
+                        MessageBox.Show("هیچ کڕیارێک بەم ژمارە مۆبایلە نەدۆزرایەوە!", "ئاگاداری", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        txtCustomerName.Clear();
+                        txtCustomerEmail.Clear();
+                        txtCustomerAddress.Clear();
                     }
                 }
             }
@@ -212,51 +89,46 @@ namespace MyProject
             }
         }
 
-        // دۆزینەوەی بەرهەم لە خشتەی Products کاتێک لە خانەی ID دوگمەی Enter لێدەدەیت
-        private void txtProductID_KeyDown(object? sender, KeyEventArgs e)
+        // پڕکردنەوەی خۆکارانەی Stock بەپێی نووسینی ناوی بەرهەم (بێ دەستکاریکردنی Price)
+        private void txtProductName_TextChanged(object? sender, EventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
-            {
-                e.SuppressKeyPress = true; // بێدەنگکردنی دەنگی بیپی کیبۆرد
-                if (int.TryParse(txtProductID.Text.Trim(), out int prodId))
-                {
-                    try
-                    {
-                        using (SqlConnection conn = new SqlConnection(connectionString))
-                        {
-                            conn.Open();
-                            string query = "SELECT ProductName, Category FROM Products WHERE ProductID = @ID";
+            string name = txtProductName.Text.Trim();
 
-                            using (SqlCommand cmd = new SqlCommand(query, conn))
-                            {
-                                cmd.Parameters.AddWithValue("@ID", prodId);
-                                using (SqlDataReader reader = cmd.ExecuteReader())
-                                {
-                                    if (reader.Read())
-                                    {
-                                        txtProductName.Text = reader["ProductName"]?.ToString() ?? "";
-                                        txtCategory.Text = reader["Category"]?.ToString() ?? "";
-                                        txtPrice.Focus();
-                                    }
-                                    else
-                                    {
-                                        MessageBox.Show("هیچ کاڵایەک بەم ژمارەیە (ID) نییە!", "ئاگاداری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                        txtProductName.Clear();
-                                        txtCategory.Clear();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    catch (Exception ex)
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                txtStock.Clear();
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = DBConnection.GetConnection())
+                {
+                    string query = "SELECT TOP 1 ProductID, Category, Quantity FROM Products WHERE ProductName LIKE @Name";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    adapter.SelectCommand.Parameters.AddWithValue("@Name", name + "%");
+
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+
+                    if (dt.Rows.Count > 0)
                     {
-                        MessageBox.Show("هەڵە: " + ex.Message);
+                        txtProductID.Text = dt.Rows[0]["ProductID"].ToString();
+                        txtCategory.Text = dt.Rows[0]["Category"].ToString();
+                        txtStock.Text = dt.Rows[0]["Quantity"].ToString();
+                    }
+                    else
+                    {
+                        txtStock.Clear();
                     }
                 }
             }
+            catch
+            {
+            }
         }
 
-        // داواکاری: زیادکردنی زانیاری بەرهەم بۆ ناو خشتەی DataGridView
+        // زیادکردنی بەرهەم بۆ DataGridView دوای پشکنینی Stock
         private void btnAddToCart_Click(object? sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtProductName.Text))
@@ -279,24 +151,31 @@ namespace MyProject
                 return;
             }
 
+            int.TryParse(txtStock.Text.Trim(), out int stock);
+
+            if (qty > stock)
+            {
+                MessageBox.Show($"بڕی داواکراو ({qty}) لە بڕی کۆگا ({stock}) زیاترە!", "کەمی کۆگا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtQuantity.Focus();
+                return;
+            }
+
             int.TryParse(txtProductID.Text.Trim(), out int pid);
             decimal rowTotal = price * qty;
 
             cartTable.Rows.Add(pid, txtProductName.Text.Trim(), txtCategory.Text.Trim(), price, qty, rowTotal);
 
-            // دووبارە هەژمارکردنەوەی باڵانسەکان
             CalculateTotals();
 
-            // پاککردنەوەی خانەی بەرهەم بۆ داخڵکردنی کاڵای نوێ
             txtProductID.Clear();
             txtProductName.Clear();
             txtCategory.Clear();
+            txtStock.Clear();
             txtPrice.Clear();
             txtQuantity.Clear();
             txtProductID.Focus();
         }
 
-        // هەژمارکردنی پارە (Sub Total, Discount %, Grand Total, Return Amount)
         private void CalculateTotals()
         {
             decimal subTotal = 0;
@@ -308,11 +187,9 @@ namespace MyProject
             txtSubTotal.Text = subTotal.ToString("0.00");
 
             decimal.TryParse(txtDiscount.Text.Trim(), out decimal discountPercent);
-            decimal discountValue = subTotal * (discountPercent / 100);
-            decimal grandTotal = subTotal - discountValue;
+            decimal grandTotal = subTotal - (subTotal * (discountPercent / 100));
 
             txtGrandTotal.Text = grandTotal.ToString("0.00");
-
             CalculateReturn();
         }
 
@@ -335,7 +212,7 @@ namespace MyProject
             txtReturnAmount.Text = returnAmount.ToString("0.00");
         }
 
-        // داواکاری: خەزنکردنی هەموو زانیارییەکان لە خشتەی Transaction لەگەڵ AddedDate و AddedBy
+        // خەزنکردن لە [Transaction] و Transaction_Details + کەمکردنەوەی Stock
         private void btnSaveTransaction_Click(object? sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtCustomerName.Text))
@@ -356,64 +233,64 @@ namespace MyProject
             decimal.TryParse(txtPaidAmount.Text.Trim(), out decimal paid);
             decimal.TryParse(txtReturnAmount.Text.Trim(), out decimal returnAmount);
 
-            // کات و بەرواری ئێستای کۆمپیوتەر
             DateTime currentDateTime = DateTime.Now;
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
-                    conn.Open();
+                    string transQuery = @"INSERT INTO [Transaction]
+                                          (Dealer_Customer_Id, SubTotal, Transaction_Date, Discount, AddedBy)
+                                          VALUES
+                                          (@CustId, @Total, @Date, @Discount, @AddedBy);";
+
+                    SqlDataAdapter daTrans = new SqlDataAdapter(transQuery, conn);
+                    daTrans.SelectCommand.Parameters.AddWithValue("@CustId", txtSearchPhone.Text.Trim());
+                    daTrans.SelectCommand.Parameters.AddWithValue("@Total", grandTotal);
+                    daTrans.SelectCommand.Parameters.AddWithValue("@Date", currentDateTime);
+                    daTrans.SelectCommand.Parameters.AddWithValue("@Discount", discount);
+                    daTrans.SelectCommand.Parameters.AddWithValue("@AddedBy", loggedInUser);
+
+                    DataTable dtTrans = new DataTable();
+                    daTrans.Fill(dtTrans);
 
                     foreach (DataRow row in cartTable.Rows)
                     {
-                        string query = @"INSERT INTO dbo.[Transaction]
-                                        (CustomerPhone, CustomerName, CustomerEmail, CustomerAddress,
-                                         ProductID, ProductName, Category, Price, Quantity, Total,
-                                         SubTotal, Discount, GrandTotal, PaidAmount, ReturnAmount,
-                                         AddedDate, AddedBy)
-                                        VALUES
-                                        (@CPhone, @CName, @CEmail, @CAddress,
-                                         @PID, @PName, @Category, @Price, @Qty, @RowTotal,
-                                         @SubTotal, @Discount, @GrandTotal, @Paid, @Return,
-                                         @Date, @AddedBy)";
+                        int pid = Convert.ToInt32(row["ID"]);
+                        decimal price = Convert.ToDecimal(row["Price"]);
+                        int qty = Convert.ToInt32(row["Quantity"]);
+                        decimal rowTotal = Convert.ToDecimal(row["Total"]);
 
-                        using (SqlCommand cmd = new SqlCommand(query, conn))
-                        {
-                            cmd.Parameters.AddWithValue("@CPhone", txtSearchPhone.Text.Trim());
-                            cmd.Parameters.AddWithValue("@CName", txtCustomerName.Text.Trim());
-                            cmd.Parameters.AddWithValue("@CEmail", txtCustomerEmail.Text.Trim());
-                            cmd.Parameters.AddWithValue("@CAddress", txtCustomerAddress.Text.Trim());
+                        string detailQuery = @"INSERT INTO [Transaction_Details]
+                                               (Product_id, Price, Quantity, Total, Dealer_Customer_Id, Added_date, Added_By)
+                                               VALUES
+                                               (@PID, @Price, @Qty, @Total, @CustId, @Date, @AddedBy);
 
-                            cmd.Parameters.AddWithValue("@PID", row["ID"]);
-                            cmd.Parameters.AddWithValue("@PName", row["Name"]);
-                            cmd.Parameters.AddWithValue("@Category", row["Category"]);
-                            cmd.Parameters.AddWithValue("@Price", row["Price"]);
-                            cmd.Parameters.AddWithValue("@Qty", row["Quantity"]);
-                            cmd.Parameters.AddWithValue("@RowTotal", row["Total"]);
+                                               UPDATE Products
+                                               SET Quantity = Quantity - @Qty
+                                               WHERE ProductID = @PID;";
 
-                            cmd.Parameters.AddWithValue("@SubTotal", subTotal);
-                            cmd.Parameters.AddWithValue("@Discount", discount);
-                            cmd.Parameters.AddWithValue("@GrandTotal", grandTotal);
-                            cmd.Parameters.AddWithValue("@Paid", paid);
-                            cmd.Parameters.AddWithValue("@Return", returnAmount);
+                        SqlDataAdapter daDetail = new SqlDataAdapter(detailQuery, conn);
+                        daDetail.SelectCommand.Parameters.AddWithValue("@PID", pid);
+                        daDetail.SelectCommand.Parameters.AddWithValue("@Price", price);
+                        daDetail.SelectCommand.Parameters.AddWithValue("@Qty", qty);
+                        daDetail.SelectCommand.Parameters.AddWithValue("@Total", rowTotal);
+                        daDetail.SelectCommand.Parameters.AddWithValue("@CustId", txtSearchPhone.Text.Trim());
+                        daDetail.SelectCommand.Parameters.AddWithValue("@Date", currentDateTime);
+                        daDetail.SelectCommand.Parameters.AddWithValue("@AddedBy", loggedInUser);
 
-                            // داواکارییەکانی: بەروار بەپێی کاتی کۆمپیوتەر و ناوی بەکارهێنەری داخڵبوو
-                            cmd.Parameters.AddWithValue("@Date", currentDateTime);
-                            cmd.Parameters.AddWithValue("@AddedBy", loggedInUser);
-
-                            cmd.ExecuteNonQuery();
-                        }
+                        DataTable dtDummy = new DataTable();
+                        daDetail.Fill(dtDummy);
                     }
 
-                    MessageBox.Show("مامەڵەکە بە سەرکەوتوویی لە خشتەی Transaction تۆمارکرا!", "سەرکەوتوو", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("مامەڵە و وردەکارییەکان سەیڤ کران و کۆگا نوێکرایەوە!", "سەرکەوتوو", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // پاککردنەوەی هەموو خانەکان بۆ مامەڵەی دواتر
                     cartTable.Clear();
                     txtSearchPhone.Clear();
                     txtCustomerName.Clear();
                     txtCustomerEmail.Clear();
                     txtCustomerAddress.Clear();
+                    txtStock.Clear();
                     ResetCalculations();
                 }
             }
@@ -423,9 +300,5 @@ namespace MyProject
             }
         }
 
-        private void PurchasesAndSales_Load(object sender, EventArgs e)
-        {
-            ApplyModernDashboardTheme();
-        }
     }
 }

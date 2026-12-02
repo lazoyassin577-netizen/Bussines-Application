@@ -6,8 +6,6 @@ namespace MyProject
 {
     public partial class LoginForm : Form
     {
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
-
         public LoginForm()
         {
             InitializeComponent();
@@ -69,7 +67,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"SELECT COUNT(*) FROM Users 
@@ -92,13 +90,11 @@ namespace MyProject
                             if (userType == "Administrator")
                             {
                                 AdminDashboard adminDashboard = new AdminDashboard(username);
-                                adminDashboard.FormClosed += (s, args) => Application.Exit();
                                 adminDashboard.Show();
                             }
                             else if (userType == "User")
                             {
                                 Users userForm = new Users();
-                                userForm.FormClosed += (s, args) => Application.Exit();
                                 userForm.Show();
                             }
                         }
@@ -113,6 +109,11 @@ namespace MyProject
             {
                 MessageBox.Show("هەڵە لە پەیوەندی داتابەیس: " + ex.Message, "هەڵە", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void LoginForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

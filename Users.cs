@@ -1,15 +1,15 @@
 using System;
+using System.ComponentModel;
 using System.Data;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
-using System.Text.RegularExpressions;
+
 
 namespace MyProject
 {
     public partial class Users : Form
     {
-        private readonly string connectionString = @"Data Source=DESKTOP-RLKUK9C\SQLEXPRESS;Initial Catalog=Bad;Integrated Security=True;TrustServerCertificate=True;";
-
         public Users()
         {
             InitializeComponent();
@@ -18,28 +18,18 @@ namespace MyProject
             dataGridView1.MultiSelect = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.CellClick += dataGridView1_CellClick;
-            txtSearch.TextChanged += txtSearch_TextChanged;
+            //txtSearch.TextChanged += txtSearch_TextChanged;
         }
 
         private void Users_Load(object? sender, EventArgs e)
         {
-            if (cmbGender.Items.Count == 0)
-            {
-                cmbGender.Items.Add("Male");
-                cmbGender.Items.Add("Female");
-            }
-            cmbGender.SelectedIndex = 0;
 
-            if (cmbUserType.Items.Count == 0)
-            {
-                cmbUserType.Items.Add("Administrator");
-                cmbUserType.Items.Add("User");
-            }
+            cmbGender.SelectedIndex = 1;
             cmbUserType.SelectedIndex = 0;
 
             LoadUsersData();
         }
-
+                                              
         private bool IsValidEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -66,7 +56,7 @@ namespace MyProject
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"SELECT UserID, FirstName, LastName, Email, UserName, Password, 
@@ -122,7 +112,7 @@ namespace MyProject
             }
 
             // ئەگەر خانەی ئیمەیڵ پڕکرابووەوە، پشکنین بکات کە ئایا دروستە
-            if (!string.IsNullOrWhiteSpace(txtEmail.Text) && !IsValidEmail(txtEmail.Text))
+            if (!IsValidEmail(txtEmail.Text))
             {
                 MessageBox.Show("تکایە ئیمەیڵێکی دروست بنووسە بە فۆرماتی نموونەیی (example@gmail.com)!", "هەڵەی ئیمەیڵ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtEmail.Focus();
@@ -138,7 +128,7 @@ namespace MyProject
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"INSERT INTO Users (FirstName, LastName, Email, UserName, Password, Contact, Gender, Address, UserType) 
@@ -179,23 +169,32 @@ namespace MyProject
                 return;
             }
 
-            if (!IsPasswordValid(txtPassword.Text))
+            if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
+                string.IsNullOrWhiteSpace(txtLastName.Text) ||
+                string.IsNullOrWhiteSpace(txtUserName.Text))
             {
-                MessageBox.Show("وشەی نهێنی دەبێت بە لایەنی کەم ٨ پیت بێت و پیت و ژمارە و هێمای تێدابێت!", "هەڵەی پاسۆرد", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("تکایە ناو و ناوی بەکارهێنەر (UserName) بە بەتاڵی جێمەهێڵە!", "ئاگاداری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserName.Focus();
                 return;
             }
 
-            if (txtPassword.Text != txtConfirmPassword.Text)
+            if (!IsValidEmail(txtEmail.Text)) {
+                MessageBox.Show("wrong pattern of email","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning );
+                return;
+            }
+
+            else if (txtPassword.Text != txtConfirmPassword.Text)
             {
                 MessageBox.Show("وشەی نهێنی و دووبارەکردنەوەکەی یەک ناگرنەوە!", "هەڵەی پاسۆرد", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+
             try
             {
                 int userId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"UPDATE Users 
@@ -246,7 +245,7 @@ namespace MyProject
                 {
                     int userId = Convert.ToInt32(dataGridView1.CurrentRow.Cells[0].Value);
 
-                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    using (SqlConnection conn = DBConnection.GetConnection())
                     {
                         conn.Open();
                         using (SqlCommand cmd = new SqlCommand("DELETE FROM Users WHERE UserID = @ID", conn))
@@ -288,19 +287,52 @@ namespace MyProject
             }
         }
 
-        private void txtSearch_TextChanged(object? sender, EventArgs e)
+        //private void txtSearch_TextChanged(object? sender, EventArgs e)
+        //{
+        //    try
+        //    {
+        //        using (SqlConnection conn = DBConnection.GetConnection())
+        //        {
+        //            conn.Open();
+        //            string query = @"SELECT UserID, FirstName, LastName, Email, UserName, Password, 
+        //                                    Contact, Gender, Address, UserType 
+        //                             FROM Users 
+        //                             WHERE FirstName LIKE @Search 
+        //                                OR LastName LIKE @Search 
+        //                                OR UserName LIKE @Search";
+
+        //            using (SqlCommand cmd = new SqlCommand(query, conn))
+        //            {
+        //                cmd.Parameters.AddWithValue("@Search", "%" + txtSearch.Text.Trim() + "%");
+
+        //                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+        //                {
+        //                    DataTable dt = new DataTable();
+        //                    adapter.Fill(dt);
+        //                    dataGridView1.DataSource = dt;
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("هەڵە لە گەڕاندا: " + ex.Message, "هەڵە", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //    }
+        //}
+
+        private void btnSearch_Click(object? sender, EventArgs e)
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = DBConnection.GetConnection())
                 {
                     conn.Open();
                     string query = @"SELECT UserID, FirstName, LastName, Email, UserName, Password, 
-                                            Contact, Gender, Address, UserType 
-                                     FROM Users 
-                                     WHERE FirstName LIKE @Search 
-                                        OR LastName LIKE @Search 
-                                        OR UserName LIKE @Search";
+                                    Contact, Gender, Address, UserType 
+                             FROM Users 
+                             WHERE FirstName LIKE @Search 
+                                OR LastName LIKE @Search 
+                                OR UserName LIKE @Search";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
@@ -321,9 +353,13 @@ namespace MyProject
             }
         }
 
-        private void lblClose_Click(object? sender, EventArgs e)
+
+
+        private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+
+        
     }
 }

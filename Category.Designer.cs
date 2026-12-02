@@ -91,7 +91,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 15F, FontStyle.Bold | FontStyle.Italic);
-            label1.Location = new Point(85, 129);
+            label1.Location = new Point(67, 129);
             label1.Margin = new Padding(5, 0, 5, 0);
             label1.Name = "label1";
             label1.Size = new Size(119, 28);
@@ -113,7 +113,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 15F, FontStyle.Bold | FontStyle.Italic);
-            label3.Location = new Point(85, 304);
+            label3.Location = new Point(67, 304);
             label3.Margin = new Padding(5, 0, 5, 0);
             label3.Name = "label3";
             label3.Size = new Size(119, 28);
@@ -122,7 +122,7 @@
             // 
             // txtCategoryID
             // 
-            txtCategoryID.Location = new Point(214, 129);
+            txtCategoryID.Location = new Point(196, 129);
             txtCategoryID.Margin = new Padding(5, 6, 5, 6);
             txtCategoryID.Name = "txtCategoryID";
             txtCategoryID.Size = new Size(257, 34);
@@ -130,7 +130,7 @@
             // 
             // txtTitle
             // 
-            txtTitle.Location = new Point(183, 209);
+            txtTitle.Location = new Point(196, 209);
             txtTitle.Margin = new Padding(5, 6, 5, 6);
             txtTitle.Name = "txtTitle";
             txtTitle.Size = new Size(257, 34);
@@ -138,7 +138,7 @@
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(220, 304);
+            txtDescription.Location = new Point(196, 304);
             txtDescription.Margin = new Padding(5, 6, 5, 6);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
@@ -147,52 +147,65 @@
             // 
             // btnAdd
             // 
+            btnAdd.BackColor = Color.Cyan;
+            btnAdd.FlatStyle = FlatStyle.Popup;
             btnAdd.Font = new Font("Segoe UI", 15F, FontStyle.Bold | FontStyle.Italic);
+            btnAdd.ForeColor = Color.DarkBlue;
             btnAdd.Location = new Point(295, 647);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(198, 62);
             btnAdd.TabIndex = 3;
             btnAdd.Text = "Add";
-            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.UseVisualStyleBackColor = false;
             btnAdd.Click += btnAdd_Click;
             // 
             // btnUpdate
             // 
+            btnUpdate.BackColor = Color.Cyan;
+            btnUpdate.FlatStyle = FlatStyle.Popup;
             btnUpdate.Font = new Font("Segoe UI", 15F, FontStyle.Bold | FontStyle.Italic);
+            btnUpdate.ForeColor = Color.DarkBlue;
             btnUpdate.Location = new Point(549, 647);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(198, 62);
             btnUpdate.TabIndex = 3;
             btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.UseVisualStyleBackColor = false;
             btnUpdate.Click += btnUpdate_Click;
             // 
             // btnDelete
             // 
+            btnDelete.BackColor = Color.Cyan;
+            btnDelete.FlatStyle = FlatStyle.Popup;
             btnDelete.Font = new Font("Segoe UI", 15F, FontStyle.Bold | FontStyle.Italic);
+            btnDelete.ForeColor = Color.DarkBlue;
             btnDelete.Location = new Point(795, 647);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(198, 62);
             btnDelete.TabIndex = 3;
             btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
             // btnSearch
             // 
+            btnSearch.BackColor = Color.Cyan;
+            btnSearch.FlatStyle = FlatStyle.Popup;
             btnSearch.Font = new Font("Segoe UI", 15F, FontStyle.Bold | FontStyle.Italic);
-            btnSearch.Location = new Point(795, 123);
+            btnSearch.ForeColor = Color.DarkBlue;
+            btnSearch.Location = new Point(795, 117);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(142, 34);
+            btnSearch.Size = new Size(142, 40);
             btnSearch.TabIndex = 3;
             btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.UseVisualStyleBackColor = false;
             // 
             // txtSearch
             // 
             txtSearch.Location = new Point(529, 123);
             txtSearch.Margin = new Padding(5, 6, 5, 6);
             txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Enter Title";
             txtSearch.Size = new Size(257, 34);
             txtSearch.TabIndex = 2;
             txtSearch.TextChanged += txtSearch_TextChanged;

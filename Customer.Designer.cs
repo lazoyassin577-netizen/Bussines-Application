@@ -251,6 +251,7 @@
             txtSearch.Location = new Point(1111, 119);
             txtSearch.Margin = new Padding(4);
             txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Enter Phone Number";
             txtSearch.Size = new Size(313, 29);
             txtSearch.TabIndex = 1;
             // 

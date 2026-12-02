@@ -1,18 +1,10 @@
 USE Bad;
 GO
 
--- =============================================
--- ١. سڕینەوەی خشتە کۆنەکان بەپێی ڕیزبەندی پەیوەندییەکان
--- =============================================
-IF OBJECT_ID('dbo.Transaction', 'U') IS NOT NULL DROP TABLE dbo.[Transaction];
-IF OBJECT_ID('dbo.Products', 'U') IS NOT NULL DROP TABLE dbo.Products;
-IF OBJECT_ID('dbo.Categories', 'U') IS NOT NULL DROP TABLE dbo.Categories;
-IF OBJECT_ID('dbo.Customers', 'U') IS NOT NULL DROP TABLE dbo.Customers;
-IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL DROP TABLE dbo.Users;
-GO
+
 
 -- =============================================
--- ٢. دروستکردنەوەی خشتەی Users
+-- .  خشتەی Users
 -- =============================================
 CREATE TABLE dbo.Users (
     UserID INT IDENTITY(1,1) PRIMARY KEY,
@@ -29,7 +21,7 @@ CREATE TABLE dbo.Users (
 GO
 
 -- =============================================
--- ٣. دروستکردنەوەی خشتەی Categories
+--   خشتەی Categories
 -- =============================================
 CREATE TABLE dbo.Categories (
     CategoryID INT IDENTITY(1,1) PRIMARY KEY,
@@ -39,7 +31,7 @@ CREATE TABLE dbo.Categories (
 GO
 
 -- =============================================
--- ٤. دروستکردنەوەی خشتەی Customers
+--   خشتەی Customers
 -- =============================================
 CREATE TABLE dbo.Customers (
     CustomerID INT IDENTITY(1,1) PRIMARY KEY,
@@ -52,7 +44,7 @@ CREATE TABLE dbo.Customers (
 GO
 
 -- =============================================
--- ٥. دروستکردنەوەی خشتەی Products
+-- .  خشتەی Products
 -- =============================================
 CREATE TABLE dbo.Products (
     ProductID INT IDENTITY(1,1) PRIMARY KEY,
@@ -66,7 +58,7 @@ CREATE TABLE dbo.Products (
 GO
 
 -- =============================================
--- ٦. دروستکردنەوەی خشتەی Transaction (کڕین و فرۆشتن)
+-- .  خشتەی Transaction (کڕین و فرۆشتن)
 -- =============================================
 CREATE TABLE dbo.[Transaction] (
     TransactionID INT IDENTITY(1,1) PRIMARY KEY,
@@ -91,7 +83,7 @@ CREATE TABLE dbo.[Transaction] (
 GO
 
 -- =============================================
--- ٧. تێکردنی داتای سەرەتایی (Seed Data)
+--   داتای سەرەتایی  )
 -- =============================================
 
 -- بەکارهێنەری سەرەکی (Admin و User)
@@ -107,11 +99,6 @@ VALUES
 ('Hardware', 'Computer hardware and desktop components'),
 ('Accessories', 'Cables, peripherals, and extra gear');
 
--- کڕیارانی سەرەتایی (Customers)
-INSERT INTO dbo.Customers (Type, Name, Contact, Email, Address)
-VALUES
-('Customer', 'Ahmad Ali', '07701234567', 'ahmad@gmail.com', 'Ashti, Sulaymaniyah'),
-('Dealer', 'Karwan Tech', '07509876543', 'karwan@info.com', 'Salim St, Sulaymaniyah');
 
 -- بەرهەمەکان (Products)
 INSERT INTO dbo.Products (ProductName, Category, Description, Quantity, AddedDate, OrderBy)
@@ -136,9 +123,5 @@ VALUES
 ('Customer', N'سۆران حەمەسوور', '07501147852', 'soran.h@gmail.com', N'سلێمانی - عەقاری'),
 ('Customer', N'شوان تەها', '07703216598', 'shwan.taha@yahoo.com', N'سلێمانی - چوارچرا'),
 ('Dealer', N'فۆکەس تەکنەلۆجی', '07519963258', 'focus.tech@gmail.com', N'سلێمانی - بازاڕی زانکۆ');
-GO
-
-USE Bad;
-SELECT UserID, UserName, Password, UserType FROM Users;
 
 GO

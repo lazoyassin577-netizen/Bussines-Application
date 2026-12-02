@@ -58,7 +58,8 @@
             lblClose = new LinkLabel();
             panel1 = new Panel();
             label11 = new Label();
-            panel2 = new Panel();
+            btnClose = new Button();
+            btnSearch = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -238,18 +239,24 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(768, 546);
             dataGridView1.TabIndex = 2;
+            dataGridView1.CellClick += dataGridView1_CellClick;
             // 
             // cmbGender
             // 
+            cmbGender.DisplayMember = "1";
             cmbGender.FormattingEnabled = true;
-            cmbGender.Location = new Point(157, 537);
+            cmbGender.Items.AddRange(new object[] { "Male", "Female" });
+            cmbGender.Location = new Point(157, 554);
             cmbGender.Name = "cmbGender";
             cmbGender.Size = new Size(345, 23);
             cmbGender.TabIndex = 3;
+            cmbGender.ValueMember = "1";
             // 
             // cmbUserType
             // 
+            cmbUserType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbUserType.FormattingEnabled = true;
+            cmbUserType.Items.AddRange(new object[] { "Administrator", "User" });
             cmbUserType.Location = new Point(152, 703);
             cmbUserType.Name = "cmbUserType";
             cmbUserType.Size = new Size(350, 23);
@@ -267,11 +274,11 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(602, 125);
+            txtSearch.Location = new Point(602, 141);
             txtSearch.Multiline = true;
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "search Here";
-            txtSearch.Size = new Size(421, 49);
+            txtSearch.Size = new Size(195, 33);
             txtSearch.TabIndex = 1;
             // 
             // btnAdd
@@ -315,25 +322,19 @@
             // 
             // lblClose
             // 
-            lblClose.AutoSize = true;
-            lblClose.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblClose.LinkColor = Color.Black;
-            lblClose.Location = new Point(1314, 18);
+            lblClose.Location = new Point(0, 0);
             lblClose.Name = "lblClose";
-            lblClose.Size = new Size(62, 28);
-            lblClose.TabIndex = 5;
-            lblClose.TabStop = true;
-            lblClose.Text = "Close";
-            lblClose.Click += lblClose_Click;
+            lblClose.Size = new Size(100, 23);
+            lblClose.TabIndex = 7;
             // 
             // panel1
             // 
             panel1.BackColor = Color.Black;
             panel1.Controls.Add(label11);
             panel1.Controls.Add(lblClose);
-            panel1.Location = new Point(-2, 0);
+            panel1.Location = new Point(-14, -16);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1439, 83);
+            panel1.Size = new Size(1602, 68);
             panel1.TabIndex = 6;
             // 
             // label11
@@ -342,27 +343,43 @@
             label11.BackColor = Color.Transparent;
             label11.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             label11.ForeColor = Color.Aqua;
-            label11.Location = new Point(604, 28);
+            label11.Location = new Point(748, 17);
             label11.Name = "label11";
             label11.Size = new Size(63, 28);
             label11.TabIndex = 6;
             label11.Text = "Users";
             // 
-            // panel2
+            // btnClose
             // 
-            panel2.BackColor = Color.Black;
-            panel2.Location = new Point(-10, 840);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(1515, 50);
-            panel2.TabIndex = 7;
+            btnClose.BackColor = Color.Red;
+            btnClose.FlatStyle = FlatStyle.Popup;
+            btnClose.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            btnClose.ForeColor = SystemColors.ButtonHighlight;
+            btnClose.Location = new Point(1300, 58);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(72, 35);
+            btnClose.TabIndex = 7;
+            btnClose.Text = "Close";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(819, 139);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(97, 33);
+            btnSearch.TabIndex = 8;
+            btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
             // 
             // Users
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1414, 884);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            Controls.Add(btnSearch);
+            Controls.Add(btnClose);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
@@ -390,6 +407,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(l);
+            Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "Users";
             StartPosition = FormStartPosition.CenterParent;
@@ -433,7 +451,8 @@
         private Button btnDelete;
         private LinkLabel lblClose;
         private Panel panel1;
-        private Panel panel2;
         private Label label11;
+        private Button btnClose;
+        private Button btnSearch;
     }
 }
